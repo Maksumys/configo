@@ -126,3 +126,29 @@ func TestParseWithAnyFields(t *testing.T) {
 	assert.Equal(t, c.Http.Address, "localhost")
 	assert.Equal(t, c.Http.Port, 8081)
 }
+
+func TestParseSlice(t *testing.T) {
+	os.Unsetenv("QWE_SERVER_HTTP_PORT")
+
+	type confTest struct {
+		Extensions struct {
+			Available []string `configo:"available"`
+		} `configo:"extensions"`
+		Http struct {
+			Address string `configo:"host" default:"127.0.0.1"`
+			Port    int    `configo:"port" default:"80"`
+		} `configo:"http"`
+	}
+
+	c, err := Parse[confTest](Option{
+		Path:       "data/extensions.yaml",
+		Key:        "server",
+		EnvInclude: true,
+		EnvPrefix:  "QWE",
+	})
+
+	require.NoError(t, err)
+	assert.Equal(t, c.Http.Address, "localhost")
+	assert.Equal(t, c.Http.Port, 8080)
+	assert.Len(t, c.Extensions.Available, 3)
+}

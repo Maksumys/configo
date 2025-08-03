@@ -4,9 +4,8 @@ import (
 	"encoding/json"
 	"errors"
 	"fmt"
-	"github.com/mitchellh/mapstructure"
+	"github.com/go-viper/mapstructure/v2"
 	"github.com/spf13/viper"
-	"gopkg.in/yaml.v3"
 	"path"
 	"reflect"
 	"strconv"
@@ -15,7 +14,6 @@ import (
 
 type Format string
 
-const FormatYaml = "yaml"
 const FormatJson = "json"
 const FormatEnv = "env"
 
@@ -268,9 +266,6 @@ func MarshalConf(format Format, envPrefix string, serviceName string, conf any) 
 	switch format {
 	case FormatEnv:
 		return marshalEnv(raw, envPrefix)
-	case FormatYaml:
-		yamlBytes, _ := yaml.Marshal(raw)
-		return string(yamlBytes)
 	default:
 		jsonBytes, _ := json.MarshalIndent(raw, "", "    ")
 		return string(jsonBytes)

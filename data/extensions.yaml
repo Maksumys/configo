@@ -1,0 +1,9 @@
+server:
+  extensions:
+    available:
+      - a1
+      - a2
+      - a3
+  http:
+    host: localhost
+    port: 8080
