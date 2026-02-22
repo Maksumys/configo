@@ -416,6 +416,14 @@ func TestSetValue(t *testing.T) {
 		setValue(rv, "false")
 		assert.False(t, v)
 	})
+
+	t.Run("struct value is no-op and does not recurse", func(t *testing.T) {
+		type inner struct{ Name string }
+		v := inner{Name: "original"}
+		rv := reflect.ValueOf(&v).Elem()
+		setValue(rv, "ignored") // must not infinite-loop
+		assert.Equal(t, "original", v.Name)
+	})
 }
 
 // ─── MarshalConf ───────────────────────────────────────────────────────────────
