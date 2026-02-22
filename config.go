@@ -247,8 +247,6 @@ func setValue(entity reflect.Value, value string) {
 		} else {
 			entity.Set(reflect.ValueOf(false).Convert(entity.Type()))
 		}
-	case reflect.Struct:
-		setValue(entity, value)
 	default:
 		return
 	}
